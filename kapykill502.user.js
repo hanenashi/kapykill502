@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kapybara 502 Killer
 // @namespace    https://github.com/hanenashi/kapykill502
-// @version      1.0.1
+// @version      1.0.2
 // @description  Clears stale Kapybara authentication and uses the favicon endpoint to recover from Cloudflare 502 errors.
 // @author       hanenashi
 // @match        https://kapybara.okoun.cz/*
@@ -20,13 +20,8 @@
   const HOME_URL = "https://kapybara.okoun.cz/";
   const COOKIE_NAMES = ["auth_refresh_token", "auth_token", "auth_user_data"];
   const BUTTON_ID = "kapykill502-button";
-  const ERROR_MARKERS = [
-    "502 bad gateway",
-    "error code 502",
-    "host error",
-    "browser working",
-    "cloudflare working",
-  ];
+  const CLOUDFLARE_ERROR_SELECTOR =
+    "#cf-error-details, #cf-wrapper, .cf-error-details, .cf-error-overview";
 
   let recoveryRunning = false;
 
@@ -99,8 +94,13 @@
   }
 
   function pageLooksLike502() {
+    const title = document.title.toLowerCase();
     const text = (document.documentElement?.textContent || "").toLowerCase();
-    return ERROR_MARKERS.some((marker) => text.includes(marker));
+    const titleSays502 = /\b502\b/.test(title);
+    const pageSays502 = text.includes("error code 502") || text.includes("502 bad gateway");
+    const hasCloudflareErrorUi = Boolean(document.querySelector(CLOUDFLARE_ERROR_SELECTOR));
+
+    return titleSays502 || (pageSays502 && hasCloudflareErrorUi);
   }
 
   function addRecoveryButton() {
