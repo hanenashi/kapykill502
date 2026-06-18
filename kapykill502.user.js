@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Kapybara 502 Killer
 // @namespace    https://github.com/hanenashi/kapykill502
-// @version      1.0.0
+// @version      1.0.1
 // @description  Clears stale Kapybara authentication and uses the favicon endpoint to recover from Cloudflare 502 errors.
 // @author       hanenashi
 // @match        https://kapybara.okoun.cz/*
@@ -11,6 +11,7 @@
 // @updateURL    https://raw.githubusercontent.com/hanenashi/kapykill502/main/kapykill502.user.js
 // @homepageURL  https://github.com/hanenashi/kapykill502
 // @supportURL   https://github.com/hanenashi/kapykill502/issues
+// @icon         https://raw.githubusercontent.com/hanenashi/kapykill502/main/kapykill502.ico
 // ==/UserScript==
 
 (function () {

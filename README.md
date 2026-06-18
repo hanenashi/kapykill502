@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://raw.githubusercontent.com/hanenashi/kapykill502/main/kapykill502.user.js">
+    <img src="kapykill502.png" alt="Kapybara 502 Killer" width="400">
+  </a>
+</p>
+
 [**Install kapykill502.user.js**](https://raw.githubusercontent.com/hanenashi/kapykill502/main/kapykill502.user.js)
 
 # Kapybara 502 Killer
